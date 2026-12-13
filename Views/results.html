@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://fonts.googleapis.com/css?family=Inter&display=swap"
+      rel="stylesheet"
+    />
+    <link href="./css/results.css" rel="stylesheet" />
+    <script src="./js/api.js" defer></script>
+    <script src="./js/results.js" defer></script>
+    <title>Practice Test Results</title>
+  </head>
+  <body>
+    <main class="results-shell">
+      <header class="results-header">
+        <p class="eyebrow">Practice test complete</p>
+        <h1>Your results</h1>
+        <p class="results-intro" id="results-intro">Loading your score…</p>
+      </header>
+
+      <section class="score-card" aria-label="Test score">
+        <div class="score-total">
+          <span class="score-label">Overall result</span>
+          <strong id="score">—</strong>
+          <span class="pass-status" id="pass-status"></span>
+        </div>
+        <div class="score-details">
+          <p><span>Percentage</span><strong id="percentage">—</strong></p>
+          <p><span>Questions</span><strong id="question-total">—</strong></p>
+          <p><span>Completion time</span><strong id="completion-time">—</strong></p>
+        </div>
+      </section>
+
+      <section class="category-section" aria-labelledby="category-heading">
+        <h2 id="category-heading">Results by category</h2>
+        <p class="section-description">
+          You must meet the required mark in each category to pass the test.
+        </p>
+        <div class="category-list" id="category-list"></div>
+      </section>
+
+      <section class="review-section" aria-labelledby="review-heading">
+        <div class="review-heading-row">
+          <div>
+            <h2 id="review-heading">Review incorrect answers</h2>
+            <p id="review-count"></p>
+          </div>
+          <label class="category-filter">
+            <span>Category</span>
+            <select id="category-filter" aria-label="Filter incorrect answers by category">
+              <option value="all">All categories</option>
+            </select>
+          </label>
+        </div>
+        <div class="review-list" id="review-list"></div>
+      </section>
+
+      <p class="error-message" id="results-error" role="alert" hidden></p>
+      <div id="guest-save-actions" hidden></div>
+      <div class="results-actions">
+        <a class="button button-secondary" href="./start-test.html">Start a new test</a>
+        <a class="button button-primary" id="history-link" href="./history.html" hidden>View test history</a>
+      </div>
+    </main>
+  </body>
+</html>
